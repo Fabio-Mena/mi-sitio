@@ -1,182 +1,220 @@
-/* Reset de estilos */
-*{
+/* Base global: incluye el borde y el relleno en el tamaño de los elementos. */
+* { 
     box-sizing: border-box;
-}
-body{
-    margin: 0;
-    font-family:Arial, Helvetica, sans-serif;
-    color: var(--color-texto);
-}
-
-:root{
-    --color-principal: #d7480b;
-    --color-texto: #000000;
-    --ancho-max:1140px 
-}
-.contenedor{
-    width: 100%;
-    max-width: var(--ancho-max);
-    margin: 0 auto;
-    padding: 0 1rem;
-}
-/* Estilos del header */
-.header{
+    }
+/* Estructura general: mantiene el pie al fondo en páginas con poco contenido. */
+BODY{
     display: flex;
-    justify-content:space-between;
-    align-items: center;
-    padding: 1rem;
-}
-
-.logo{
-    font-size: 1.3rem;
-    font-weight:bolder;
-    color: var(--color-principal);
-    text-decoration:none;
-
-}
-
-.menu ul{
-display: flex;
-gap: 1.5rem;
-list-style:none;
-margin: 0;
-padding: 0;
-}
-
-.menu a{
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
     color: var(--color-texto);
-text-decoration:none;
-}
-
-.menu a:hover{
-    color: var(--color-principal);
-}
-
-.hamburguesa{
-  display:flex;
-  flex-direction:column;
-  gap: 5px;
-  padding: 0.5rem;
-  background:none;
-  border:0;
-  cursor:pointer;
 
 }
 
-.hamburguesa span{
-    display:block;
-    width: 26px;
-    height:3px;
-    background-color:var(--color-texto);
-    border-radius: 2px;
-    transition: transform .2s, opacity .2s; /*animar en clase 4*/
+/* El contenido principal ocupa el espacio disponible entre cabecera y pie. */
+main{
+    flex: 1;
 }
 
-/*Portada */
+/* Variables reutilizables para colores y ancho máximo del contenido. */
+:root{
+     --color-principal: hsla(121, 100%, 27%, 0.781);
+     --color-texto: #000000;
+     --ancho-maximo: 1140px; 
+    }
+    /* Impide que las imágenes superen el ancho disponible sin deformarse. */
+    img{
+        max-width: 200px;
+        height: auto;
+    }
+    /* Centra el contenido y limita su ancho en pantallas grandes. */
+    .contenedor{
+       width: 100%;
+       max-width: var(--ancho-maximo);
+       margin: 0 auto;
+       padding: 0 1rem;
+    }
+    /* Cabecera, logo y navegación. */
+    .header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0rem;
 
-.portada{
-    padding: 3rem 1rem;
-    text-align:center;
-    background-color: var(--color-principal);
-    color: #fff;
-}
+    }
 
-.portada h1{
-    margin: 0 0 1rem;
-    font-size: 1.8rem;
-}
-.boton{
-display:inline-block;
-padding: 0.6rem 1.2rem;
-background-color: var(--color-principal);
-color: #fff;
-text-decoration:none;
-border-radius: 5px;
-font-weight: bold;
-}
+    .logo{
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--color-principal);
+        text-decoration: none;
+    }
+    
+    .menu ul{
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Marca activa los enlaces del menú al pasar el puntero. */
+    .menu a{
+        
+        color: var(--color-texto);
+        text-decoration: none;
+    }
+    .menu a:hover{
+        color: var(--color-principal);
+    }
+    /* Botón visible en pantallas pequeñas para abrir o cerrar la navegación. */
+    .hamburguesa{
+        display:flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 0.5rem;
+        background:none;
+        border:0;
+        cursor: pointer;
+    }
+    .hamburguesa span {
+        display: block;
+        width: 26px;
+        height: 3px;
+        background-color:var(--color-texto);
+        border-radius: 2px;
+        transition: transform .2s,opacity .2s;
 
-.portada .boton{
-    background-color: #fff;
-    color: var(--color-principal);
-}
+    }
+    /* Portada y botones principales. */
+    .portada {
+      padding: 3rem 1rem;
+      text-align: center;
+      background-color: var(--color-principal);
+      color: #fff;
 
-/*footer*/
-.footer{
-    display:flex;
-    flex-direction:column;
+    }
+    .portada h1{
+       margin: 0  0 1rem;
+       font-size: 1.8rem;
+
+    }
+    .boton{
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        background-color:var(--color-principal); 
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+
+    }
+     .portada .boton{
+       background-color: #fff;
+       color:var(--color-principal);
+    }
+    /* Pie de página y enlaces de redes sociales. */
+    .footer{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 2rem 1rem; 
+        background-color: #222;
+        color: #fff;
+        text-align: center;
+    }
+    .footer a{
+        color: var(--color-principal);
+        text-decoration:none;
+    }
+
+.redes {
+    display: flex;
+    justify-content: center;
     gap: 1rem;
-    padding: 2rem 1rem;
-    background-color: #222;
-    color: #fff;
-    text-align:center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/* Cuadrícula adaptable para las tarjetas de servicios y logros. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
 }
 
-footer a{
-    color: #fff;
-    text-decoration:none;
-
-}
-
-.redes{
-    display:flex;
-    justify-content:center;
-    gap: 1rem;
-    list-style:none;
-    margin:0;
-    padding:0;
-}
-
-.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
-
+/* Tarjetas en columna para mantener alineados sus elementos. */
 .tarjeta {
-  width: 100%;
-  height: auto;
+  display: flex;
+  flex-direction: column;
+  width: auto;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0px 20px 6px rgba(0,0,0,.1);
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
   overflow: hidden;
   transition: transform .2s;
 }
 .tarjeta:hover { transform: translateY(-4px); }
-
-@media (min-width: 701px) { 
-
-    .tarjeta { width: 45%; } 
+/* Todas las imágenes ocupan el mismo marco; object-fit evita deformarlas. */
+.tarjeta img {
+  width: 100%;
+  max-width: none;
+  height: 150px;
+  object-fit: cover;
 }
-@media (min-width: 991px) { 
-    .tarjeta { width: calc(33.333% - .67rem); }
+/* Reserva espacio similar para los títulos, aunque ocupen una o dos líneas. */
+.tarjeta h3 {
+  min-height: 2.5em;
+  margin: 1rem 0 0.5rem;
+  padding: 0 0.75rem;
+}
+/* Mantiene la descripción o el monto al pie de cada tarjeta. */
+.tarjeta p {
+  margin: auto 0 0;
+  padding: 0.5rem 0.75rem 1rem;
+}
+/* Acordeón de preguntas frecuentes. */
+ .contenedor .item {
+   margin-bottom: 0.75rem;
  }
 
- /*acoordion*/
- .accordion .titulo {
-  width: 100%;
-  padding: 1rem;
-  text-align: left;
-  font-size: 1rem;
-  background: #f1f3f5;
-  border: 0;
-  border-bottom: 5px solid #ddd;
-  cursor: pointer;
+ .accordion .item {
+   background: #fff;
+   border: 1px solid #ddd;
+   border-radius: 8px;
+   overflow: hidden;
 }
 
+ .accordion .titulo {
+   width: 100%;
+   padding: 1rem;
+   text-align: left;
+   font-size: 1rem;
+   background: #f1f3f5;
+   border: 0;
+   border-bottom: 1px solid #ddd;
+   cursor: pointer;
+ }
 
+ .accordion .item.activo .titulo {
+   background: #eaf3ff;
+   color: var(--color-principal);
+ }
 
-.accordion .contenido { display: none; padding: 0 1rem; }
-.accordion .item.activo .contenido { display: block; }
+ .accordion .contenido { display: none; padding: 0 1rem; }
+ .accordion .item.activo .contenido { display: block; }
 
-
-/* base: celular */
+/* En móvil, el menú se oculta hasta abrirlo con el botón hamburguesa. */
 .menu { display: none; }        /* lo abrirá la hamburguesa */
 
-.header { flex-wrap: wrap; }          /* el menú abierto baja a otra línea */
-.menu { width: 100%; }
-.menu.abierto { display: block; }
-.menu.abierto ul { flex-direction: column; padding-top: 1rem; }
+/* Ajustes de tamaño para pantallas pequeñas. */
 @media (min-width: 501px) {
-
   .portada h1 { font-size: 2.1rem; }
 }
 
+/* En tabletas, el pie cambia a una distribución horizontal. */
 @media (min-width: 701px) {
   .portada { padding: 4rem 2rem; }
   .footer {
@@ -187,21 +225,29 @@ footer a{
   }
 }
 
+/* En escritorio se muestra la navegación completa. */
 @media (min-width: 991px) {
   .menu { display: block; }       /* menú normal en pantalla grande */
   .hamburguesa { display: none; }
   .portada h1 { font-size: 2.6rem; }
-  .menu { display: block; width: auto; }   /* siempre visible en escritorio */
-.hamburguesa { display: none; }
-.menu.abierto ul { flex-direction: row; padding-top: 0; }
 }
+/* Estados abiertos del menú y animación del botón hamburguesa. */
+.header { flex-wrap: wrap; }          /* el menú abierto baja a otra línea */
+.menu { width: 100%; }
+.menu.abierto { display: block; }
+.menu.abierto ul { flex-direction: column; padding-top: 1rem; }
 
 .hamburguesa.activo span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .hamburguesa.activo span:nth-child(2) { opacity: 0; }
 .hamburguesa.activo span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-.cards img{
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-   
+/* Carrusel: solo muestra la diapositiva activa y reserva espacio para el contenido. */
+.carrusel { position: relative; }
+.slide { display: none; min-height: 200px; text-align: center; }
+.slide.activo { display: block; }
+/* Mantiene un tamaño uniforme para las imágenes del carrusel sin recortarlas. */
+.slide img {
+  width: 200px;
+  height: 150px;
+  object-fit: contain;
 }
+.slide p { min-height: 3em; }

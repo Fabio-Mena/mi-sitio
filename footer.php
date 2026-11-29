@@ -32,7 +32,7 @@
                 <h4>Mantente informado</h4>
                 <p>Suscríbete para recibir noticias sobre nuestros proyectos y talleres.</p>
 <form class="newsletter-form" action="#">
-    <input type="email" id="newsletter-email" name="email" placeholder="Tu correo electrónico" required>
+    <input type="email" id="newsletter-email" name="email" placeholder="Tu correo electrónico" autocomplete="email" required>
     <button type="submit" id="newsletter-btn" class="boton boton-outline">Suscribirme</button>
 </form>
             </div>

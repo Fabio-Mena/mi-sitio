@@ -30,21 +30,21 @@ include __DIR__ . '/header.php';
                 <!-- Campo: Nombre completo -->
                 <div class="form-group">
                     <label for="nombre" class="form-label">Nombre completo</label>
-                    <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Juan Pérez" required>
+                    <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Juan Pérez" autocomplete="name" required>
                     <span class="form-error">El nombre es obligatorio.</span>
                 </div>
 
                 <!-- Campo: Correo electrónico -->
                 <div class="form-group">
                     <label for="correo" class="form-label">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" class="form-control" placeholder="juan@correo.com" required>
+                    <input type="email" id="correo" name="correo" class="form-control" placeholder="juan@correo.com" autocomplete="email" required>
                     <span class="form-error">Ingresa un correo electrónico válido.</span>
                 </div>
 
                 <!-- Campo: Teléfono (8 dígitos) -->
                 <div class="form-group">
                     <label for="telefono" class="form-label">Teléfono</label>
-                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="22222222" required maxlength="8">
+                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="22222222" autocomplete="tel" required maxlength="8">
                     <span class="form-help">8 dígitos sin espacios.</span>
                     <span class="form-error">El teléfono debe tener exactamente 8 dígitos.</span>
                 </div>

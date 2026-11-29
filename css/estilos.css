@@ -453,9 +453,9 @@ p {
   width: 100%;
 }
 
-/* Botón hamburguesa: oculto en desktop, visible en móvil por media query. */
+/* Botón hamburguesa: visible por defecto, oculto en desktop por media query. */
 .hamburguesa {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 5px;
   background: none;

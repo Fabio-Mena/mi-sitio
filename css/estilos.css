@@ -396,7 +396,7 @@ p {
    MENÚ DE NAVEGACIÓN
    ======================================== */
 
-/* Contenedor del menú (<nav>). En móvil se oculta con media query max-width: 700px. */
+/* Contenedor del menú (<nav>). */
 .menu {
   width: 100%;
   position: relative;
@@ -405,7 +405,7 @@ p {
   z-index: 999;
 }
 
-/* Lista de enlaces: visible en desktop por defecto, oculto en móvil por media query. */
+/* Lista de enlaces del menú. */
 .nav-menu {
   display: flex;
   gap: var(--spacing-md);
@@ -413,21 +413,6 @@ p {
   margin: 0;
   padding: 0;
   align-items: center;
-}
-
-/* Botón hamburguesa: oculto en desktop, visible en móvil por media query. */
-.hamburguesa {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-xs);
-  z-index: 1001;
-  width: 32px;
-  height: 24px;
-  justify-content: center;
 }
 
 /* Enlaces del menú. */
@@ -468,9 +453,9 @@ p {
   width: 100%;
 }
 
-/* Botón hamburguesa: visible solo en móvil */
+/* Botón hamburguesa: oculto en desktop, visible en móvil por media query. */
 .hamburguesa {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 5px;
   background: none;
@@ -512,7 +497,7 @@ p {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Overlay del menú móvil (detrás del menú, delante del contenido) */
+/* Overlay del menú móvil (detrás del menú, delante del contenido). */
 .menu-overlay {
   position: fixed;
   inset: 0;

@@ -16,10 +16,10 @@ $paginaActual = basename($_SERVER['PHP_SELF']);
 // Array que mapea cada archivo PHP a la etiqueta que se mostrará en el menú.
 // Se usa para generar los enlaces de navegación dinámicamente.
 $paginas = [
-    'index.php'    => 'Inicio',
-    'nosotros.php' => 'Nosotros',
-    'servicios.php'=> 'Servicios',
-    'contacto.php' => 'Contacto',
+    'index.php'    => 'La causa',
+    'nosotros.php' => 'Nuestra historia',
+    'servicios.php'=> 'Cómo ayudar',
+    'contacto.php' => 'Súmate',
 ];
 ?>
 <!DOCTYPE html>
@@ -30,7 +30,7 @@ $paginas = [
     <!-- Escapar el título evita que caracteres especiales se interpreten como HTML (previene XSS). -->
     <title><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></title>
     <!-- Vincula la hoja de estilos principal del sitio. -->
-    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="./css/estilos.css?v=<?= filemtime(__DIR__ . '/css/estilos.css') ?>">
     <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
 </head>
 <body>

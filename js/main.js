@@ -136,15 +136,15 @@ titulos.forEach(titulo => {
 // TARJETAS DE SERVICIOS (DINÁMICAS)
 // ========================================
 
-// Array con los datos de cada servicio que se mostrarán en la página servicios.php.
-// Cada objeto contiene: título, descripción, precio, ruta de imagen y etiqueta (tag).
+// Array con formas de ayudar que se muestran en servicios.php.
+// Cada objeto contiene: título, descripción, acción sugerida, imagen y etiqueta.
 const servicios = [
-  { titulo: "Reciclaje de plástico", descripcion: "Recolección y procesamiento de residuos plásticos para darles una segunda vida.", precio: "₡30.000", img: "img/imag1.png", tag: "Más solicitado" },
-  { titulo: "Reciclaje de papel", descripcion: "Recuperamos papel y cartón para reducir la tala de árboles.", precio: "₡10.000", img: "img/imag4.png", tag: "Eco" },
-  { titulo: "Limpieza de playas", descripcion: "Jornadas de limpieza costera para proteger los ecosistemas marinos.", precio: "₡10.000", img: "img/imag5.png", tag: "Comunidad" },
-  { titulo: "Reforestación", descripcion: "Siembra de árboles nativos para restaurar áreas verdes dañadas.", precio: "₡55.000", img: "img/imag6.png", tag: "Naturaleza" },
-  { titulo: "Talleres educativos", descripcion: "Capacitación sobre separación de residuos y economía circular.", precio: "₡25.000", img: "img/imag3.png", tag: "Educación" },
-  { titulo: "Banco de alimentos", descripcion: "Rescate y distribución de alimentos en buen estado.", precio: "₡4.000", img: "img/imag7.png", tag: "Solidario" },
+  { titulo: "Reciclaje de plástico", descripcion: "Entrega envases limpios y secos para que puedan clasificarse y aprovecharse de nuevo.", accion: "Dona plástico limpio", img: "img/imag1.png", tag: "Materiales" },
+  { titulo: "Reciclaje de papel", descripcion: "Separa papel y cartón limpios para evitar que terminen mezclados con la basura.", accion: "Separa papel y cartón", img: "img/imag4.png", tag: "Materiales" },
+  { titulo: "Limpieza de playas", descripcion: "Participa en jornadas comunitarias para retirar residuos de las zonas costeras.", accion: "Únete a una jornada", img: "img/imag5.png", tag: "Voluntariado" },
+  { titulo: "Reforestación", descripcion: "Colabora en actividades de siembra y cuidado de árboles nativos.", accion: "Apoya la reforestación", img: "img/imag6.png", tag: "Voluntariado" },
+  { titulo: "Educación ambiental", descripcion: "Comparte prácticas de separación de residuos y consumo responsable.", accion: "Colabora en talleres", img: "img/imag3.png", tag: "Educación" },
+  { titulo: "Recolección comunitaria", descripcion: "Ayuda a recoger residuos reciclables en espacios compartidos de la comunidad.", accion: "Participa como voluntario", img: "img/imag2.png", tag: "Comunidad" },
 ];
 
 // Selecciona el contenedor donde se inyectarán las tarjetas (solo existe en servicios.php).
@@ -176,7 +176,7 @@ function pintarCards(lista) {
         <p>${s.descripcion}</p>                                      <!-- Descripción corta -->
       </div>
       <div class="tarjeta-footer">
-        <span class="tarjeta-precio">${s.precio}</span>              <!-- Precio o monto -->
+        <span class="tarjeta-accion">${s.accion}</span>
       </div>
     `;
 

@@ -158,10 +158,10 @@ h6 {
   letter-spacing: -0.02em;
 }
 
-h1 { font-size: 3.5rem; }   /* Título principal */
-h2 { font-size: 2.75rem; }  /* Subtítulos de sección */
-h3 { font-size: 2rem; }     /* Títulos de tarjetas */
-h4 { font-size: 1.5rem; }   /* Títulos pequeños */
+h1 { font-size: 2.5rem; }   /* Título principal */
+h2 { font-size: 2rem; }     /* Subtítulos de sección */
+h3 { font-size: 1.5rem; }   /* Títulos de tarjetas */
+h4 { font-size: 1.25rem; }  /* Títulos pequeños */
 
 /* Párrafos: color secundario, tamaño ligeramente mayor al estándar. */
 p {
@@ -185,7 +185,7 @@ p {
 
 /* Sección genérica con padding vertical grande. */
 .section {
-  padding: var(--spacing-xxl) 0;
+  padding: var(--spacing-xl) 0;
   position: relative;
 }
 
@@ -357,7 +357,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--spacing-md);
+  padding: 0 var(--spacing-sm);
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -420,25 +420,36 @@ p {
 
 /* Contenedor del menú (<nav>). */
 .menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
   width: 100%;
-  position: relative;
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
   background: var(--color-bg);
   border-top: 1px solid var(--color-border-soft);
   z-index: 999;
 }
 
+.menu.abierto {
+  display: block;
+}
+
 /* Lista de enlaces del menú. */
 .nav-menu {
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-md);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: var(--spacing-lg) var(--spacing-md);
   align-items: center;
 }
 
 /* Enlaces del menú. */
 .nav-menu li a {
+  display: block;
   color: var(--color-text);
   font-weight: 600;
   font-size: 0.9375rem;
@@ -548,11 +559,11 @@ p {
 .portada {
   background: var(--gradient-hero);
   color: #ffffff;
-  padding: var(--spacing-xxxl) 0 var(--spacing-xxl);
+  padding: var(--spacing-xl) 0;
   text-align: center;
   position: relative;
   overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 95%, 50% 90%, 10% 95%, 0 85%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), 90% 100%, 50% calc(100% - 24px), 10% 100%, 0 calc(100% - 36px));
 }
 
 /* Capa de manchas de colores sobre el fondo del hero. */
@@ -588,7 +599,7 @@ p {
 
 /* Título principal del hero. */
 .portada h1 {
-  font-size: 4.5rem;
+  font-size: 2.5rem;
   color: #ffffff;
   margin-bottom: var(--spacing-md);
   line-height: 1.05;
@@ -597,7 +608,7 @@ p {
 
 /* Párrafo descriptivo del hero. */
 .portada p {
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: var(--spacing-xl);
   max-width: 650px;
@@ -609,17 +620,24 @@ p {
 /* Contenedor de los dos botones principales del hero. */
 .portada-actions {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: var(--spacing-sm);
   justify-content: center;
   flex-wrap: wrap;
   margin-bottom: var(--spacing-xl);
 }
 
+.portada-actions .boton {
+  width: 100%;
+  max-width: 300px;
+}
+
 /* Estadísticas rápidas debajo del hero (500+, 30, 15). */
 .portada-stats {
   display: flex;
   justify-content: center;
-  gap: var(--spacing-xl);
+  gap: var(--spacing-sm);
   flex-wrap: wrap;
   opacity: 0.9;
 }
@@ -631,7 +649,7 @@ p {
 
 .stat-item .number {
   display: block;
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 900;
   color: #ffffff;
   margin-bottom: var(--spacing-xs);
@@ -752,7 +770,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 500px;
+  height: 400px;
 }
 
 /* Cada diapositiva: oculta por defecto, se muestra con clase .activo. */
@@ -791,8 +809,8 @@ p {
 
 /* Contenedor de la imagen dentro de cada diapositiva. */
 .slide-img {
-  width: 320px;
-  height: 320px;
+  width: min(240px, 70vw);
+  height: min(240px, 70vw);
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   margin-bottom: var(--spacing-lg);
@@ -909,10 +927,10 @@ p {
   font-size: 1.125rem;
 }
 
-/* Grid de tarjetas: se adapta automáticamente al ancho disponible. */
+/* Las tarjetas se apilan en móvil y se distribuyen en columnas desde tablet. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--spacing-lg);
 }
 
@@ -1014,7 +1032,7 @@ p {
   flex: 1;
 }
 
-/* Pie de la tarjeta con el precio. */
+/* Pie de la tarjeta con una acción sugerida. */
 .tarjeta-footer {
   margin-top: auto;
   padding-top: var(--spacing-sm);
@@ -1024,9 +1042,15 @@ p {
   align-items: center;
 }
 
-/* Precio de la tarjeta. */
-.tarjeta-precio {
-  font-size: 1.125rem;
+/* Acción sugerida para participar, sin presentar montos como precios. */
+.tarjeta-accion {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-full);
+  background: var(--color-primary-light);
+  font-size: 0.9375rem;
   font-weight: 800;
   color: var(--color-primary-dark);
 }
@@ -1066,7 +1090,7 @@ p {
 /* Grid de estadísticas. */
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-xl);
 }
@@ -1370,11 +1394,11 @@ p {
    Formulario, tarjetas de información y mapa placeholder.
    ======================================== */
 
-/* Grid de dos columnas: formulario a la izquierda, información a la derecha. */
+/* Formulario e información se apilan en móvil; escritorio conserva el centrado. */
 .contacto-section {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-xl);
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
   align-items: start;
 }
 
@@ -1383,7 +1407,7 @@ p {
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-lg);
-  padding: var(--spacing-xl);
+  padding: var(--spacing-lg);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1645,8 +1669,8 @@ textarea.form-control {
 /* Layout del footer: 3 columnas en desktop (marca, contacto, redes). */
 .footer .contenedor {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--spacing-xl);
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
   align-items: start;
 }
 
@@ -1683,10 +1707,12 @@ textarea.form-control {
 /* Redes sociales en el footer. */
 .footer-redes {
   margin-top: var(--spacing-md);
+  text-align: center;
 }
 
 .footer-redes ul {
   display: flex;
+  justify-content: center;
   gap: var(--spacing-sm);
   list-style: none;
   padding: 0;
@@ -1744,6 +1770,7 @@ textarea.form-control {
 /* Formulario del newsletter. */
 .newsletter-form {
   display: flex;
+  flex-direction: column;
   gap: var(--spacing-sm);
   flex-wrap: wrap;
 }
@@ -1751,7 +1778,8 @@ textarea.form-control {
 /* Input de email del newsletter. */
 .newsletter input {
   flex: 1;
-  min-width: 220px;
+  width: 100%;
+  min-width: 0;
   padding: var(--spacing-md);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--border-radius-full);
@@ -1863,17 +1891,43 @@ input:focus-visible {
 
 /* Tablets pequeñas y mayores (>= 501px). */
 @media (min-width: 501px) {
-  .portada h1 { font-size: 5rem; }
-  .portada p { font-size: 1.75rem; }
-  .stats { grid-template-columns: repeat(4, 1fr); }
-  .carrusel { height: 550px; }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.25rem; }
+  .portada h1 { font-size: 3.25rem; }
+  .portada p { font-size: 1.25rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .carrusel { height: 450px; }
+  .slide-img { width: 270px; height: 270px; }
 }
 
 /* Tablets y laptops pequeñas (>= 701px). */
 @media (min-width: 701px) {
+  .section { padding: var(--spacing-xxl) 0; }
+  .header { padding: 0 var(--spacing-md); }
   .header .contenedor { padding: 0 var(--spacing-lg); }
-  .nav-menu { display: flex; }          /* Menú horizontal visible */
+  .menu {
+    display: block;
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border-top: none;
+  }
+  .nav-menu {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+    padding: 0;
+  }
   .hamburguesa { display: none; }       /* Ocultar hamburguesa */
+  .portada { padding: var(--spacing-xxl) 0 var(--spacing-xl); }
+  .portada h1 { font-size: 4.25rem; }
+  .portada p { font-size: 1.5rem; }
+  .portada-actions { flex-direction: row; }
+  .portada-actions .boton { width: auto; max-width: none; }
+  .portada-stats { gap: var(--spacing-xl); }
+  .stat-item .number { font-size: 2rem; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
   .contacto-section {
     grid-template-columns: minmax(0, 560px);
     justify-content: center;
@@ -1882,19 +1936,15 @@ input:focus-visible {
   .contacto-form { grid-column: 1; grid-row: 1; }
   #mensajes { grid-column: 1; grid-row: 2; margin: 0; }
   .contacto-info { grid-column: 1; grid-row: 3; }
-  .menu {                               /* Menú en desktop: flujo normal, no cubre la página */
-    position: static;
-    width: auto;
-    max-height: none;
-    overflow: visible;
-    background: transparent;
-    border-top: none;
-    inset: auto;
-  }
-  .footer .contenedor { grid-template-columns: 1fr 1fr 1fr; } /* 3 columnas footer */
+  .footer .contenedor { grid-template-columns: 1fr 1fr 1fr; }
   .footer-brand { grid-column: 1; }
   .footer-contact { grid-column: 2; }
   .footer-redes { grid-column: 3; text-align: right; }
+  .footer-redes ul { justify-content: flex-end; }
+  .newsletter-form { flex-direction: row; }
+  .newsletter input { min-width: 220px; }
+  .carrusel { height: 550px; }
+  .slide-img { width: 320px; height: 320px; }
 }
 
 /* Laptops y desktop (>= 991px). */
@@ -1902,71 +1952,23 @@ input:focus-visible {
   h1 { font-size: 3rem; }
   h2 { font-size: 2.5rem; }
   .portada { padding: var(--spacing-xxxl) 0; }
+  .portada h1 { font-size: 5rem; }
   .footer .contenedor { grid-template-columns: 1fr 1fr 1fr; }
   .newsletter-form { flex-wrap: nowrap; }
   .carrusel { height: 600px; }
   .slide-img { width: 380px; height: 380px; }
-}
-
-/* Teléfonos pequeños (max 700px). */
-@media (max-width: 700px) {
-  .menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-  }                                     /* Menú oculto por defecto en móvil */
-  .menu.abierto { display: block; }     /* Se muestra al abrir con hamburguesa */
-  .menu.abierto .nav-menu {             /* Enlaces en columna cuando está abierto */
-    display: flex;
-    flex-direction: column;
-    padding: var(--spacing-lg) var(--spacing-md);
-    gap: var(--spacing-md);
-  }
-  .menu.abierto .nav-menu li a {
-    display: block;
-    padding: var(--spacing-sm) var(--spacing-md);
-    font-size: 1rem;
-    border-radius: var(--border-radius-sm);
-  }
-  .hamburguesa { display: flex; }       /* Mostrar botón hamburguesa */
-  .portada-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-  .portada-actions .boton {
-    width: 100%;
-    max-width: 300px;
-  }
-  .portada-stats { gap: var(--spacing-lg); }
-  .stat-item .number { font-size: 1.5rem; }
-  .footer .contenedor {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-  .footer-brand,
-  .footer-contact,
-  .footer-redes { grid-column: 1; }
-  .footer-redes { text-align: center; }
-  .footer-redes ul { justify-content: center; }
-  .newsletter-form { flex-direction: column; }
-  .newsletter input { min-width: auto; }
-  .contacto-section { grid-template-columns: 1fr; gap: var(--spacing-lg); }
-  .contacto-form { padding: var(--spacing-lg); }
-  .mapa-placeholder { height: 240px; }
-  .carrusel { height: 400px; }
-  .slide-img { width: 260px; height: 260px; }
-  .slide p { font-size: 1.125rem; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 360px) {
+  .header { padding: 0 var(--spacing-xs); }
   .logo {
     gap: 6px;
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
   .logo-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 1.25rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.125rem;
   }
 }

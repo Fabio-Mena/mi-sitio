@@ -26,7 +26,7 @@ include __DIR__ . '/header.php';
         <!-- Sección principal de bienvenida con fondo degradado verde. -->
         <section class="portada contenedor reveal">
             <h1>Recicla Consciente</h1>
-            <p>Transformamos residuos en oportunidades para construir una comunidad más verde y sostenible.</p>
+            <p>En nuestra comunidad, muchos residuos reciclables acaban en la basura porque no siempre sabemos cómo separarlos ni dónde llevarlos. Organizamos jornadas y talleres para cambiarlo.</p>
 
             <!-- Botones principales de acción. -->
             <div class="portada-actions">

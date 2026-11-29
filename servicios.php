@@ -22,16 +22,16 @@ include __DIR__ . '/header.php';
         <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section">
             <div class="section-title titulo-servicios">
-                <span class="section-subtitle">Nuestros servicios</span>
-                <h2>Soluciones de Reciclaje</h2>
-                <p>Servicios especializados para transformar residuos en recursos valiosos para tu comunidad.</p>
+                <span class="section-subtitle">Formas de ayudar</span>
+                <h2>Súmate al reciclaje</h2>
+                <p>Hay muchas maneras de apoyar: separa materiales, participa en jornadas o comparte lo que sabes con tu comunidad.</p>
                 <div class="divider"></div>
             </div>
 
             <!-- ===== INTRODUCCIÓN ===== -->
             <!-- Texto centrado que explica qué servicios se ofrecen. -->
             <div class="services-intro">
-                <p>Ofrecemos recolección, clasificación y procesamiento de materiales reciclables, comprometidos con el cuidado del medio ambiente y la economía circular.</p>
+                <p>Elige una acción y contáctanos para conocer cómo puedes participar. No hay tarifas asociadas a estas formas de colaboración.</p>
             </div>
 
             <!-- ===== ESTADÍSTICAS DE IMPACTO ===== -->

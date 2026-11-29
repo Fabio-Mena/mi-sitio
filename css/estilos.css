@@ -332,6 +332,18 @@ p {
   100% { transform: translate(80px, -100px) scale(1.1); }
 }
 
+.fondo-animado .blob {
+  opacity: 0.2;
+  filter: blur(100px);
+  animation-duration: 28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo-animado .blob {
+    animation: none;
+  }
+}
+
 /* ========================================
    HEADER
    Barra de navegación fija superior con logo, menú y botón hamburguesa.

@@ -12,6 +12,12 @@ $pageTitle = 'Servicios - Recicla Consciente';
 include __DIR__ . '/header.php';
 ?>
     <main class="contenedor">
+        <div class="bg-blob fondo-animado" aria-hidden="true">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
         <!-- ===== ENCABEZADO DE SECCIÓN ===== -->
         <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section">

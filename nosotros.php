@@ -10,6 +10,12 @@ $pageTitle = 'Nosotros - Recicla Consciente';
 include __DIR__ . '/header.php';
 ?>
     <main class="contenedor">
+        <div class="bg-blob fondo-animado" aria-hidden="true">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
         <!-- Título principal de la página. -->
         <h1>Nosotros</h1>
 

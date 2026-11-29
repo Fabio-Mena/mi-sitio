@@ -1,6 +1,14 @@
 <?php
 // Las páginas asignan este título antes de incluir la cabecera.
 $titulo = $pageTitle ?? 'Recicla Consciente';
+// Determina la página activa para resaltar el enlace del menú.
+$paginaActual = basename($_SERVER['PHP_SELF']);
+$paginas = [
+    'index.php'    => 'Inicio',
+    'nosotros.php' => 'Nosotros',
+    'servicios.php'=> 'Servicios',
+    'contacto.php' => 'Contacto',
+];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -20,11 +28,14 @@ $titulo = $pageTitle ?? 'Recicla Consciente';
             <span></span><span></span><span></span>
         </button>
         <nav class="menu" id="menu">
-            <ul>
-                <li><a href="index.php">Inicio</a></li>
-                <li><a href="nosotros.php">Nosotros</a></li>
-                <li><a href="servicios.php">Servicios</a></li>
-                <li><a href="contacto.php">Contacto</a></li>
+            <ul class="nav-menu">
+                <?php foreach ($paginas as $archivo => $etiqueta): ?>
+                    <li>
+                        <a href="<?= $archivo ?>" class="<?= $archivo === $paginaActual ? 'active' : '' ?>">
+                            <?= htmlspecialchars($etiqueta) ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
             </ul>
         </nav>
     </header>

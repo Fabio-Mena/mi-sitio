@@ -22,11 +22,15 @@ $paginas = [
 <body>
     <!-- Cabecera compartida: así todas las páginas mantienen el mismo menú. -->
     <header class="header">
-        <a href="index.php" class="logo">Recicla Consciente</a>
+        <a href="index.php" class="logo">
+            <span class="logo-icon">R</span>
+            Recicla Consciente
+        </a>
         <!-- JavaScript cambia aria-expanded y aria-label al abrir o cerrar el menú. -->
         <button class="hamburguesa" id="btnmenu" type="button" aria-label="Abrir menú" aria-expanded="false">
             <span></span><span></span><span></span>
         </button>
+        <div class="menu-overlay" id="menuOverlay"></div>
         <nav class="menu" id="menu">
             <ul class="nav-menu">
                 <?php foreach ($paginas as $archivo => $etiqueta): ?>

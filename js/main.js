@@ -1,28 +1,38 @@
 // ========================================
 // MENÚ HAMBURGUESA (MÓVIL)
 // ========================================
-// Selecciona el botón hamburguesa y el menú de navegación del DOM
 const btnMenu = document.querySelector("#btnmenu");
 const menu = document.querySelector(".menu");
+const menuOverlay = document.querySelector("#menuOverlay");
 
-// Solo continúa si ambos elementos existen en la página (evita errores en páginas sin menú)
+// Solo continúa si ambos elementos existen en la página
 if (btnMenu && menu) {
-  // Al hacer clic en el botón hamburguesa, alterna las clases para abrir/cerrar el menú
-  btnMenu.addEventListener("click", () => {
-    menu.classList.toggle("abierto");     // Muestra u oculta el menú de navegación
-    btnMenu.classList.toggle("activo");   // Activa la animación del botón (se convierte en X)
-    const menuAbierto = menu.classList.contains("abierto");
-    // Estos atributos comunican el estado y la acción del botón a lectores de pantalla.
-    btnMenu.setAttribute("aria-expanded", String(menuAbierto));
-    btnMenu.setAttribute("aria-label", menuAbierto ? "Cerrar menú" : "Abrir menú");
+  // Alterna apertura/cierre del menú
+  function toggleMenu() {
+    const abierto = menu.classList.toggle("abierto");
+    btnMenu.classList.toggle("activo");
+    menuOverlay.classList.toggle("visible");
+    btnMenu.setAttribute("aria-expanded", String(abierto));
+    btnMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  }
+
+  btnMenu.addEventListener("click", toggleMenu);
+
+  // Cierra al hacer clic en el overlay
+  menuOverlay.addEventListener("click", () => {
+    menu.classList.remove("abierto");
+    btnMenu.classList.remove("activo");
+    menuOverlay.classList.remove("visible");
+    btnMenu.setAttribute("aria-expanded", "false");
+    btnMenu.setAttribute("aria-label", "Abrir menú");
   });
 
-  // Al hacer clic en cualquier enlace del menú, se cierra automáticamente
-  // para que el menú no tape el contenido al navegar
+  // Cierra al hacer clic en cualquier enlace
   document.querySelectorAll(".menu a").forEach(enlace => {
     enlace.addEventListener("click", () => {
-      menu.classList.remove("abierto");   // Quita la clase que muestra el menú
-      btnMenu.classList.remove("activo"); // Quita la animación del botón
+      menu.classList.remove("abierto");
+      btnMenu.classList.remove("activo");
+      menuOverlay.classList.remove("visible");
       btnMenu.setAttribute("aria-expanded", "false");
       btnMenu.setAttribute("aria-label", "Abrir menú");
     });
@@ -30,24 +40,55 @@ if (btnMenu && menu) {
 }
 
 // ========================================
+// HEADER SCROLLED STATE
+// ========================================
+const header = document.querySelector(".header");
+
+if (header) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  });
+}
+
+// ========================================
+// ANIMACIÓN DE REVELADO AL SCROLL
+// ========================================
+const observerOptions = {
+  threshold: 0.15,
+  rootMargin: "0px 0px -50px 0px"
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// ========================================
 // ACORDIÓN (PREGUNTAS FRECUENTES)
 // ========================================
-// Selecciona todos los títulos de preguntas dentro del acordeón
 const titulos = document.querySelectorAll(".accordion .titulo");
 
-// Recorre cada título y le asigna un evento de clic
 titulos.forEach(titulo => {
   titulo.addEventListener("click", () => {
-    // Encuentra el ítem padre del acordeón al que pertenece el título clicado
     const item = titulo.closest(".item");
-    if (!item) return; // Si no tiene ítem padre, sale sin hacer nada
+    if (!item) return;
 
-    // Cierra todos los demás ítems excepto el clicado (solo uno abierto a la vez)
     document.querySelectorAll(".accordion .item").forEach(otro => {
       if (otro !== item) otro.classList.remove("activo");
     });
 
-    // Abre o cierra el ítem clicado (toggle de la clase "activo")
     item.classList.toggle("activo");
   });
 });
@@ -55,70 +96,68 @@ titulos.forEach(titulo => {
 // ========================================
 // TARJETAS DE SERVICIOS (DINÁMICAS)
 // ========================================
-// Array con los datos de cada servicio: título, precio/descripción e imagen
 const servicios = [
-  { titulo: "Reciclaje de plástico", descripcion: "Recolectado: ₡300000", img: "img/imag1.png" },
-  { titulo: "Reciclaje de papel",descripcion: "Recolectado: ₡100000", img: "img/imag4.png" },
-  { titulo: "Limpieza de playas", descripcion: "Recolectado: ₡100000", img: "img/imag5.png" },
-  { titulo: "Reforestación",descripcion: "inversión : ₡550000", img: "img/imag6.png" },
-  { titulo: "Talleres educativos", descripcion : "recolectado: ₡250000", img: "img/imag3.png" },
-  { titulo: "Banco de alimentos",  descripcion : "recolectado: ₡40000", img: "img/imag7.png" },
+  { titulo: "Reciclaje de plástico", descripcion: "Recolección y procesamiento de residuos plásticos para darles una segunda vida.", precio: "₡30.000", img: "img/imag1.png", tag: "Más solicitado" },
+  { titulo: "Reciclaje de papel", descripcion: "Recuperamos papel y cartón para reducir la tala de árboles.", precio: "₡10.000", img: "img/imag4.png", tag: "Eco" },
+  { titulo: "Limpieza de playas", descripcion: "Jornadas de limpieza costera para proteger los ecosistemas marinos.", precio: "₡10.000", img: "img/imag5.png", tag: "Comunidad" },
+  { titulo: "Reforestación", descripcion: "Siembra de árboles nativos para restaurar áreas verdes dañadas.", precio: "₡55.000", img: "img/imag6.png", tag: "Naturaleza" },
+  { titulo: "Talleres educativos", descripcion: "Capacitación sobre separación de residuos y economía circular.", precio: "₡25.000", img: "img/imag3.png", tag: "Educación" },
+  { titulo: "Banco de alimentos", descripcion: "Rescate y distribución de alimentos en buen estado.", precio: "₡4.000", img: "img/imag7.png", tag: "Solidario" },
 ];
 
-// Contenedor del DOM donde se inyectan las tarjetas (solo existe en servicios.php)
 const contenedor = document.querySelector("#cards");
 
-// Función que pinta las tarjetas en el contenedor a partir de una lista de servicios
 function pintarCards(lista) {
-  contenedor.innerHTML = ""; // Limpia el contenedor antes de dibujar nuevas tarjetas
+  if (!contenedor) return;
+  contenedor.innerHTML = "";
 
   lista.forEach(s => {
-    // Crea un elemento <article> para cada servicio
     const art = document.createElement("article");
-    art.classList.add("tarjeta"); // Aplica la clase CSS de estilo tarjeta
+    art.classList.add("tarjeta");
+    art.classList.add("reveal");
 
-    // Inserta la imagen, título y descripción dentro del artículo usando template literal
     art.innerHTML = `
-      <img src="${s.img}" alt="${s.titulo}">
-      <h3>${s.titulo}</h3>
-      <p>${s.descripcion}</p>
-      `;
-    // Agrega la tarjeta terminada al contenedor del DOM
+      <div class="tarjeta-img">
+        ${s.tag ? `<span class="tarjeta-tag">${s.tag}</span>` : ''}
+        <img src="${s.img}" alt="${s.titulo}">
+      </div>
+      <div class="tarjeta-contenido">
+        <h3>${s.titulo}</h3>
+        <p>${s.descripcion}</p>
+      </div>
+      <div class="tarjeta-footer">
+        <span class="tarjeta-precio">${s.precio}</span>
+      </div>
+    `;
     contenedor.appendChild(art);
   });
 }
 
-// Ejecuta la función solo si el contenedor existe (evita errores en páginas sin #cards)
 if (contenedor) pintarCards(servicios);
 
 // ========================================
 // VALIDACIÓN DEL FORMULARIO DE CONTACTO
 // ========================================
-// Selecciona el formulario con clase .formulario (solo existe en contacto.php)
 const form = document.querySelector(".formulario");
 
 if (form) {
-  // Al enviar el formulario, valida los campos antes de permitir el envío
   form.addEventListener("submit", (e) => {
-    // Obtiene y limpia (elimina espacios al inicio y final) los valores de cada campo
     const nombre = form.nombre.value.trim();
     const correo = form.correo.value.trim();
     const telefono = form.telefono.value.trim();
     const tipo = form.tipo.value.trim();
     const motivo = form.motivo.value.trim();
-    let errores = []; // Array para acumular mensajes de error
+    let errores = [];
 
-    // Validaciones individuales de cada campo
-    if (nombre === "") errores.push("El nombre es obligatorio");                          // Nombre no vacío
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) errores.push("El correo no es valido"); // Formato de email válido
-    if (!/^\d{8}$/.test(telefono)) errores.push("El telefono debe tener 8 digitos");      // Teléfono de exactamente 8 dígitos
-    if (tipo === "") errores.push("Selecciona un tipo de ayuda");                         // Debe elegir una opción del select
-    if (motivo.length < 20) errores.push("El mensaje debe tener al menos 20 caracteres"); // Mensaje mínimo de 20 caracteres
+    if (nombre === "") errores.push("El nombre es obligatorio");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) errores.push("El correo no es valido");
+    if (!/^\d{8}$/.test(telefono)) errores.push("El telefono debe tener 8 digitos");
+    if (tipo === "") errores.push("Selecciona un tipo de ayuda");
+    if (motivo.length < 20) errores.push("El mensaje debe tener al menos 20 caracteres");
 
-    // Si hay errores, impide el envío del formulario y muestra los mensajes
     if (errores.length > 0) {
-      e.preventDefault();                                    // Cancela el envío del formulario
-      document.querySelector("#mensajes").textContent = errores.join(" "); // Muestra los errores separados por espacio
+      e.preventDefault();
+      document.querySelector("#mensajes").textContent = errores.join(" ");
     }
   });
 }
@@ -126,18 +165,13 @@ if (form) {
 // ========================================
 // CARRUSEL AUTOMÁTICO (SLIDESHOW)
 // ========================================
-// Índice de la diapositiva actual (empieza en 0)
 let slideIndex = 0;
-
-// Selecciona todas las diapositivas del DOM
 const slides = document.querySelectorAll(".slide");
 
-// Si hay diapositivas en la página, inicia el carrusel automático
 if (slides.length) {
-  // Cada 3 segundos avanza a la siguiente diapositiva
   setInterval(() => {
-    slides[slideIndex].classList.remove("activo");   // Quita la clase activa de la diapositiva actual
-    slideIndex = (slideIndex + 1) % slides.length;   // Avanza al siguiente índice (vuelve al 0 al final)
-    slides[slideIndex].classList.add("activo");      // Activa la nueva diapositiva
-  }, 3000); // Intervalo de 3000 milisegundos (3 segundos)
+    slides[slideIndex].classList.remove("activo");
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add("activo");
+  }, 3000);
 }

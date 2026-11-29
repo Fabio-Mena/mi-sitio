@@ -392,20 +392,12 @@ p {
   box-shadow: var(--shadow-md);
 }
 
-/* Menú de navegación (oculto en móvil, visible en desktop). */
-/* Menú de navegación (oculto en móvil, visible en desktop) */
-.nav-menu {
-  display: none;
-  gap: var(--spacing-md);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  align-items: center;
-}
+/* ========================================
+   MENÚ DE NAVEGACIÓN
+   ======================================== */
 
-/* En móvil, el menú está oculto por defecto */
+/* Contenedor del menú (<nav>). En desktop es visible; en móvil se oculta con media query. */
 .menu {
-  display: none;
   width: 100%;
   position: fixed;
   inset: var(--header-height) 0 0 0;
@@ -416,23 +408,112 @@ p {
   overflow-y: auto;
 }
 
-/* Cuando se abre el menú móvil (clase agregada por JS) */
-.menu.abierto {
-  display: block;
+/* Lista de enlaces: flex horizontal en desktop, columna vertical en móvil abierto */
+.nav-menu {
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
 }
 
-.menu.abierto .nav-menu {
+/* Enlaces del menú. */
+.nav-menu li a {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+/* Subrayado animado debajo de los enlaces. */
+.nav-menu li a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: var(--transition);
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.nav-menu li a.active {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.nav-menu li a:hover::after,
+.nav-menu li a.active::after {
+  width: 100%;
+}
+
+/* Botón hamburguesa: visible solo en móvil */
+.hamburguesa {
   display: flex;
   flex-direction: column;
-  padding: var(--spacing-lg) var(--spacing-md);
-  gap: var(--spacing-md);
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  z-index: 1001;
+  width: 32px;
+  height: 24px;
+  justify-content: center;
 }
 
-.menu.abierto .nav-menu li a {
+.hamburguesa span {
   display: block;
-  padding: var(--spacing-sm) var(--spacing-md);
-  font-size: 1rem;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: var(--transition);
+  transform-origin: center;
+}
+
+.hamburguesa:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
   border-radius: var(--border-radius-sm);
+}
+
+/* Animación X: las 3 líneas se convierten en una X cuando el menú está abierto. */
+.hamburguesa.activo span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburguesa.activo span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburguesa.activo span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Overlay del menú móvil (detrás del menú, delante del contenido) */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.menu-overlay.visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Enlaces del menú. */
@@ -1873,6 +1954,15 @@ input:focus-visible {
   .header .contenedor { padding: 0 var(--spacing-lg); }
   .nav-menu { display: flex; }          /* Menú horizontal visible */
   .hamburguesa { display: none; }       /* Ocultar hamburguesa */
+  .menu {                               /* Menú en desktop: flujo normal, no cubre la página */
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border-top: none;
+    inset: auto;
+  }
   .footer .contenedor { grid-template-columns: 1fr 1fr 1fr; } /* 3 columnas footer */
   .footer-brand { grid-column: 1; }
   .footer-contact { grid-column: 2; }
@@ -1892,6 +1982,9 @@ input:focus-visible {
 
 /* Teléfonos pequeños (max 700px). */
 @media (max-width: 700px) {
+  .menu { display: none; }              /* Menú oculto por defecto en móvil */
+  .menu.abierto { display: block; }     /* Se muestra al abrir con hamburguesa */
+  .hamburguesa { display: flex; }       /* Mostrar botón hamburguesa */
   .portada-actions {
     flex-direction: column;
     align-items: center;

@@ -13,7 +13,7 @@ include __DIR__ . '/header.php';
         <!-- ===== ENCABEZADO DE SECCIÓN ===== -->
         <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section reveal">
-            <div class="section-title">
+            <div class="section-title titulo-contacto">
                 <span class="section-subtitle">Contáctanos</span>
                 <h2>¿Tienes dudas?</h2>
                 <p>Escríbenos y con gusto te ayudaremos a sumarte a nuestras iniciativas de reciclaje.</p>
@@ -52,7 +52,7 @@ include __DIR__ . '/header.php';
                 <!-- Campo: Tipo de ayuda (menú desplegable) -->
                 <div class="form-group">
                     <label for="tipo" class="form-label">Tipo de ayuda</label>
-                    <select id="tipo" name="tipo" class="form-control" required>
+                    <select id="tipo" name="tipo" class="form-control" autocomplete="off" required>
                         <option value="">Selecciona una opción</option>
                         <option value="Voluntariado">Voluntariado</option>
                         <option value="Donación">Donación</option>
@@ -63,7 +63,7 @@ include __DIR__ . '/header.php';
                 <!-- Campo: Disponibilidad o motivo (área de texto) -->
                 <div class="form-group">
                     <label for="motivo" class="form-label">Disponibilidad o motivo</label>
-                    <textarea id="motivo" name="motivo" class="form-control" rows="5" placeholder="Cuéntanos cómo te gustaría colaborar..." required></textarea>
+                    <textarea id="motivo" name="motivo" class="form-control" rows="5" placeholder="Cuéntanos cómo te gustaría colaborar..." autocomplete="off" required></textarea>
                     <span class="form-help">Mínimo 20 caracteres.</span>
                     <span class="form-error">El mensaje debe tener al menos 20 caracteres.</span>
                 </div>

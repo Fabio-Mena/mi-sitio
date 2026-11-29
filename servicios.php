@@ -15,7 +15,7 @@ include __DIR__ . '/header.php';
         <!-- ===== ENCABEZADO DE SECCIÓN ===== -->
         <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section">
-            <div class="section-title">
+            <div class="section-title titulo-servicios">
                 <span class="section-subtitle">Nuestros servicios</span>
                 <h2>Soluciones de Reciclaje</h2>
                 <p>Servicios especializados para transformar residuos en recursos valiosos para tu comunidad.</p>

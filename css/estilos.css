@@ -259,6 +259,12 @@ p {
   background: var(--color-border);
 }
 
+.carrusel-section .divider::after,
+.titulo-servicios .divider::after,
+.titulo-contacto .divider::after {
+  display: none;
+}
+
 /* Utilidad para centrar texto. */
 .text-center { text-align: center; }
 

@@ -163,15 +163,70 @@ if (form) {
 }
 
 // ========================================
-// CARRUSEL AUTOMÁTICO (SLIDESHOW)
+// CARRUSEL GRANDE (CONTROLES, DOTS, AUTOPLAY)
 // ========================================
 let slideIndex = 0;
 const slides = document.querySelectorAll(".slide");
+const btnPrev = document.querySelector("#btnPrev");
+const btnNext = document.querySelector("#btnNext");
+const dotsContainer = document.querySelector("#carruselDots");
+let autoplayInterval;
+
+function createDots() {
+  if (!dotsContainer || !slides.length) return;
+  dotsContainer.innerHTML = "";
+  slides.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = `dot${i === 0 ? " activo" : ""}`;
+    dot.setAttribute("aria-label", `Ir a diapositiva ${i + 1}`);
+    dot.addEventListener("click", () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+}
+
+function updateDots() {
+  if (!dotsContainer) return;
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("activo", i === slideIndex);
+  });
+}
+
+function goToSlide(index) {
+  slides[slideIndex].classList.remove("activo");
+  slideIndex = (index + slides.length) % slides.length;
+  slides[slideIndex].classList.add("activo");
+  updateDots();
+  resetAutoplay();
+}
+
+function nextSlide() {
+  goToSlide(slideIndex + 1);
+}
+
+function prevSlide() {
+  goToSlide(slideIndex - 1);
+}
+
+function startAutoplay() {
+  autoplayInterval = setInterval(nextSlide, 4000);
+}
+
+function resetAutoplay() {
+  clearInterval(autoplayInterval);
+  startAutoplay();
+}
 
 if (slides.length) {
-  setInterval(() => {
-    slides[slideIndex].classList.remove("activo");
-    slideIndex = (slideIndex + 1) % slides.length;
-    slides[slideIndex].classList.add("activo");
-  }, 3000);
+  createDots();
+  startAutoplay();
+
+  if (btnNext) btnNext.addEventListener("click", nextSlide);
+  if (btnPrev) btnPrev.addEventListener("click", prevSlide);
+
+  // Pausar autoplay al pasar el mouse sobre el carrusel
+  const carruselWrapper = document.querySelector(".carrusel-wrapper");
+  if (carruselWrapper) {
+    carruselWrapper.addEventListener("mouseenter", () => clearInterval(autoplayInterval));
+    carruselWrapper.addEventListener("mouseleave", startAutoplay);
+  }
 }

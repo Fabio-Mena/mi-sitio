@@ -396,9 +396,7 @@ p {
    MENÚ DE NAVEGACIÓN
    ======================================== */
 
-/* Contenedor del menú (<nav>).
-   En móvil se oculta con display: none (media query max-width: 700px).
-   En desktop se muestra normalmente (media query min-width: 701px). */
+/* Contenedor del menú (<nav>). En móvil se oculta con media query max-width: 700px. */
 .menu {
   width: 100%;
   position: relative;
@@ -407,14 +405,29 @@ p {
   z-index: 999;
 }
 
-/* Lista de enlaces: oculto en móvil por defecto, visible en desktop. */
+/* Lista de enlaces: visible en desktop por defecto, oculto en móvil por media query. */
 .nav-menu {
-  display: none;
+  display: flex;
   gap: var(--spacing-md);
   list-style: none;
   margin: 0;
   padding: 0;
   align-items: center;
+}
+
+/* Botón hamburguesa: oculto en desktop, visible en móvil por media query. */
+.hamburguesa {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  z-index: 1001;
+  width: 32px;
+  height: 24px;
+  justify-content: center;
 }
 
 /* Enlaces del menú. */

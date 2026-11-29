@@ -31,6 +31,7 @@ $paginas = [
     <title><?= htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') ?></title>
     <!-- Vincula la hoja de estilos principal del sitio. -->
     <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
 </head>
 <body>
     <!-- Cabecera compartida: logo a la izquierda, menú a la derecha. -->

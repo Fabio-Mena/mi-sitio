@@ -1,20 +1,34 @@
 <?php
-// Cada página define su título antes de reutilizar la cabecera común.
+// ========================================
+// PÁGINA PRINCIPAL - index.php
+// ========================================
+// Página de inicio del sitio. Contiene:
+// - Portada / Hero con título, botones y estadísticas rápidas
+// - Sección de estadísticas de impacto
+// - Carrusel grande con logros de la comunidad
+// - Llamado a la acción (CTA)
+
+// Define el título de la pestaña del navegador.
 $pageTitle = 'Recicla Consciente';
+// Incluye la cabecera compartida (<head>, <header>, menú, logo).
 include __DIR__ . '/header.php';
 ?>
     <main>
-        <!-- Fondo animado con blobs flotantes -->
+        <!-- ===== FONDO ANIMADO (blobs flotantes) ===== -->
+        <!-- Tres manchas de colores difuminadas que se mueven lentamente detrás del contenido. -->
         <div class="bg-blob">
             <div class="blob blob-1"></div>
             <div class="blob blob-2"></div>
             <div class="blob blob-3"></div>
         </div>
 
-        <!-- SECCIÓN PORTADA / HERO -->
+        <!-- ===== SECCIÓN PORTADA / HERO ===== -->
+        <!-- Sección principal de bienvenida con fondo degradado verde. -->
         <section class="portada contenedor reveal">
             <h1>Recicla Consciente</h1>
             <p>Transformamos residuos en oportunidades para construir una comunidad más verde y sostenible.</p>
+
+            <!-- Botones principales de acción. -->
             <div class="portada-actions">
                 <a href="servicios.php" class="boton">
                     <span class="boton-icon">🌱</span>
@@ -25,6 +39,8 @@ include __DIR__ . '/header.php';
                     Quiero ayudar
                 </a>
             </div>
+
+            <!-- Estadísticas rápidas debajo del hero. -->
             <div class="portada-stats">
                 <div class="stat-item">
                     <span class="number">500+</span>
@@ -41,7 +57,8 @@ include __DIR__ . '/header.php';
             </div>
         </section>
 
-        <!-- Estadísticas de impacto -->
+        <!-- ===== ESTADÍSTICAS DE IMPACTO ===== -->
+        <!-- Cuatro tarjetas con números grandes que muestran los logros de la organización. -->
         <section class="section bg-alt reveal">
             <div class="stats">
                 <div class="stat-card">
@@ -63,9 +80,11 @@ include __DIR__ . '/header.php';
             </div>
         </section>
 
-        <!-- SECCIÓN CARRUSEL GRANDE -->
+        <!-- ===== SECCIÓN CARRUSEL GRANDE ===== -->
+        <!-- Muestra imágenes y logros de la comunidad con navegación manual y automática. -->
         <section class="carrusel-section reveal">
             <div class="contenedor">
+                <!-- Título de la sección con subtítulo, h2, descripción y divisor decorativo. -->
                 <div class="section-title text-center">
                     <span class="section-subtitle">Nuestro impacto</span>
                     <h2>Logros de la comunidad</h2>
@@ -73,32 +92,38 @@ include __DIR__ . '/header.php';
                     <div class="divider"></div>
                 </div>
 
+                <!-- Contenedor del carrusel con diapositivas y controles. -->
                 <div class="carrusel-wrapper">
                     <div class="carrusel">
+                        <!-- Diapositiva 1: activa por defecto (visible al cargar la página). -->
                         <div class="slide activo">
                             <div class="slide-img">
                                 <img src="./img/imag1.png" alt="Impacto 1">
                             </div>
                             <p>500 kg de plástico reciclado este año gracias a nuestra comunidad.</p>
                         </div>
+                        <!-- Diapositiva 2: oculta hasta que el carrusel avance. -->
                         <div class="slide">
                             <div class="slide-img">
                                 <img src="./img/imag2.png" alt="Impacto 2">
                             </div>
                             <p>30 voluntarios activos trabajando por un futuro más limpio.</p>
                         </div>
+                        <!-- Diapositiva 3: oculta hasta que el carrusel avance. -->
                         <div class="slide">
                             <div class="slide-img">
                                 <img src="./img/imag3.png" alt="Impacto 3">
                             </div>
                             <p>15 talleres educativos realizados en escuelas y barrios.</p>
                         </div>
+                        <!-- Diapositiva 4: oculta hasta que el carrusel avance. -->
                         <div class="slide">
                             <div class="slide-img">
                                 <img src="./img/imag4.png" alt="Impacto 4">
                             </div>
                             <p>Recolección de papel y cartón en toda la zona norte.</p>
                         </div>
+                        <!-- Diapositiva 5: oculta hasta que el carrusel avance. -->
                         <div class="slide">
                             <div class="slide-img">
                                 <img src="./img/imag5.png" alt="Impacto 5">
@@ -107,6 +132,7 @@ include __DIR__ . '/header.php';
                         </div>
                     </div>
 
+                    <!-- Controles del carrusel: botones anterior/siguiente y dots de paginación. -->
                     <div class="carrusel-controls">
                         <button class="btn-carrusel" id="btnPrev" aria-label="Diapositiva anterior">‹</button>
                         <div class="carrusel-dots" id="carruselDots"></div>
@@ -116,7 +142,8 @@ include __DIR__ . '/header.php';
             </div>
         </section>
 
-        <!-- Llamado a la acción -->
+        <!-- ===== LLAMADO A LA ACCIÓN (CTA) ===== -->
+        <!-- Sección con fondo degradado que invita al usuario a contactar o ver más. -->
         <section class="section reveal">
             <div class="cta">
                 <h2>¿Listo para empezar a reciclar?</h2>

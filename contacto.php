@@ -1,10 +1,17 @@
 <?php
-// Define el texto de la pestaña y carga la cabecera y el menú compartidos.
+// ========================================
+// PÁGINA CONTACTO - contacto.php
+// ========================================
+// Página de contacto con formulario, información de la empresa y preguntas frecuentes.
+
+// Define el título de la pestaña del navegador.
 $pageTitle = 'Contacto - Recicla Consciente';
+// Incluye la cabecera compartida (<head>, <header>, menú, logo).
 include __DIR__ . '/header.php';
 ?>
     <main class="contenedor">
-        <!-- Encabezado de sección -->
+        <!-- ===== ENCABEZADO DE SECCIÓN ===== -->
+        <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section reveal">
             <div class="section-title">
                 <span class="section-subtitle">Contáctanos</span>
@@ -13,23 +20,28 @@ include __DIR__ . '/header.php';
                 <div class="divider"></div>
             </div>
 
-        <!-- Grid de contacto: formulario + información -->
+        <!-- ===== GRID DE CONTACTO ===== -->
+        <!-- Dos columnas: formulario a la izquierda, información a la derecha. -->
         <div class="contacto-section reveal">
 
-            <!-- Formulario de contacto -->
+            <!-- ===== FORMULARIO DE CONTACTO ===== -->
+            <!-- Envía los datos a gracias.php mediante el método POST. -->
             <form class="contacto-form formulario reveal" action="gracias.php" method="post" novalidate>
+                <!-- Campo: Nombre completo -->
                 <div class="form-group">
                     <label for="nombre" class="form-label">Nombre completo</label>
                     <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Juan Pérez" required>
                     <span class="form-error">El nombre es obligatorio.</span>
                 </div>
 
+                <!-- Campo: Correo electrónico -->
                 <div class="form-group">
                     <label for="correo" class="form-label">Correo electrónico</label>
                     <input type="email" id="correo" name="correo" class="form-control" placeholder="juan@correo.com" required>
                     <span class="form-error">Ingresa un correo electrónico válido.</span>
                 </div>
 
+                <!-- Campo: Teléfono (8 dígitos) -->
                 <div class="form-group">
                     <label for="telefono" class="form-label">Teléfono</label>
                     <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="22222222" required maxlength="8">
@@ -37,6 +49,7 @@ include __DIR__ . '/header.php';
                     <span class="form-error">El teléfono debe tener exactamente 8 dígitos.</span>
                 </div>
 
+                <!-- Campo: Tipo de ayuda (menú desplegable) -->
                 <div class="form-group">
                     <label for="tipo" class="form-label">Tipo de ayuda</label>
                     <select id="tipo" name="tipo" class="form-control" required>
@@ -47,6 +60,7 @@ include __DIR__ . '/header.php';
                     <span class="form-error">Selecciona un tipo de ayuda válido.</span>
                 </div>
 
+                <!-- Campo: Disponibilidad o motivo (área de texto) -->
                 <div class="form-group">
                     <label for="motivo" class="form-label">Disponibilidad o motivo</label>
                     <textarea id="motivo" name="motivo" class="form-control" rows="5" placeholder="Cuéntanos cómo te gustaría colaborar..." required></textarea>
@@ -54,15 +68,18 @@ include __DIR__ . '/header.php';
                     <span class="form-error">El mensaje debe tener al menos 20 caracteres.</span>
                 </div>
 
+                <!-- Botón de enviar con ícono de flecha. -->
                 <button type="submit" class="btn-send">
                     <span class="btn-send-icon">→</span>
                     Enviar mensaje
                 </button>
             </form>
 
+            <!-- Elemento donde JavaScript muestra mensajes de validación o errores. -->
             <p id="mensajes"></p>
 
-            <!-- Información de contacto -->
+            <!-- ===== INFORMACIÓN DE CONTACTO ===== -->
+            <!-- Tarjetas con teléfono, correo, dirección y mapa placeholder. -->
             <div class="contacto-info reveal">
                 <div class="contacto-card">
                     <div class="contacto-icon">📍</div>
@@ -92,7 +109,8 @@ include __DIR__ . '/header.php';
 
         </div>
 
-        <!-- Preguntas frecuentes -->
+        <!-- ===== PREGUNTAS FRECUENTES (ACORDEÓN) ===== -->
+        <!-- Sección con acordeón expandible para preguntas comunes. -->
         <section class="contacto-faq reveal">
             <div class="accordion">
                 <div class="item">

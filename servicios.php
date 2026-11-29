@@ -1,10 +1,19 @@
 <?php
-// Define el texto de la pestaña y carga la cabecera y el menú compartidos.
+// ========================================
+// PÁGINA SERVICIOS - servicios.php
+// ========================================
+// Página que muestra los servicios ofrecidos.
+// Incluye: encabezado de sección, introducción, estadísticas,
+// tarjetas generadas dinámicamente por JavaScript y un llamado a la acción (CTA).
+
+// Define el título de la pestaña del navegador.
 $pageTitle = 'Servicios - Recicla Consciente';
+// Incluye la cabecera compartida (<head>, <header>, menú, logo).
 include __DIR__ . '/header.php';
 ?>
     <main class="contenedor">
-        <!-- Encabezado de sección -->
+        <!-- ===== ENCABEZADO DE SECCIÓN ===== -->
+        <!-- Título, subtítulo, descripción y divisor decorativo. -->
         <section class="section">
             <div class="section-title">
                 <span class="section-subtitle">Nuestros servicios</span>
@@ -13,12 +22,14 @@ include __DIR__ . '/header.php';
                 <div class="divider"></div>
             </div>
 
-            <!-- Introducción -->
+            <!-- ===== INTRODUCCIÓN ===== -->
+            <!-- Texto centrado que explica qué servicios se ofrecen. -->
             <div class="services-intro">
                 <p>Ofrecemos recolección, clasificación y procesamiento de materiales reciclables, comprometidos con el cuidado del medio ambiente y la economía circular.</p>
             </div>
 
-            <!-- Estadísticas de impacto -->
+            <!-- ===== ESTADÍSTICAS DE IMPACTO ===== -->
+            <!-- Cuatro tarjetas con números grandes que muestran los logros de la organización. -->
             <div class="stats">
                 <div class="stat-card">
                     <div class="stat-number">500+</div>
@@ -38,11 +49,13 @@ include __DIR__ . '/header.php';
                 </div>
             </div>
 
-            <!-- Tarjetas de servicios -->
+            <!-- ===== TARJETAS DE SERVICIOS (DINÁMICAS) ===== -->
+            <!-- Contenedor vacío que JavaScript llena con las tarjetas de servicios (definidas en js/main.js). -->
             <div class="cards" id="cards"></div>
         </section>
 
-        <!-- Llamado a la acción -->
+        <!-- ===== LLAMADO A LA ACCIÓN (CTA) ===== -->
+        <!-- Sección con fondo alternado que invita a contactar o ver más información. -->
         <section class="section bg-alt">
             <div class="cta reveal">
                 <h2>¿Listo para empezar a reciclar?</h2>

@@ -1,27 +1,37 @@
 <?php
-// Define el texto de la pestaña y carga la cabecera y el menú compartidos.
+// ========================================
+// PÁGINA NOSOTROS - nosotros.php
+// ========================================
+// Página informativa sobre la organización: misión, historia y logros.
+
+// Define el título de la pestaña del navegador.
 $pageTitle = 'Nosotros - Recicla Consciente';
+// Incluye la cabecera compartida (<head>, <header>, menú, logo).
 include __DIR__ . '/header.php';
 ?>
     <main class="contenedor">
+        <!-- Título principal de la página. -->
         <h1>Nosotros</h1>
-        <!-- Descripción de la misión de la organización -->
+
+        <!-- Descripción de la misión de la organización. -->
         <p>Misión: promover el reciclaje y la educación ambiental en la comunidad.</p>
-        <!-- Subtítulo que introduce la sección de historia -->
+
+        <!-- Sección de historia: subtítulo y texto sobre el origen. -->
         <h2>Historia</h2>
-        <!-- Texto que describe el origen de la organización -->
         <p>Nacimos en 2020 de un grupo de vecinos preocupados por la basura.</p>
-        <!-- Subtítulo que introduce la sección de logros -->
+
+        <!-- Sección de logros: subtítulo y tarjetas con métricas destacadas. -->
         <h2>Logros</h2>
-        <!-- Contenedor de tarjetas que muestran los logros destacados -->
+
+        <!-- Contenedor de tarjetas que muestran los logros destacados de la organización. -->
         <div class="cards">
-            <!-- Tarjeta individual con un logro -->
+            <!-- Tarjeta individual con un logro: 120 toneladas recicladas. -->
             <div class="tarjeta"><h3>120 toneladas recicladas</h3></div>
-            <!-- Tarjeta individual con un logro -->
+            <!-- Tarjeta individual con un logro: 30 voluntarios activos. -->
             <div class="tarjeta"><h3>30 voluntarios activos</h3></div>
-            <!-- Tarjeta individual con un logro -->
+            <!-- Tarjeta individual con un logro: 15 talleres educativos. -->
             <div class="tarjeta"><h3>15 talleres educativos</h3></div>
-            <!-- Tarjeta individual con un logro -->
+            <!-- Tarjeta individual con un logro: 8 comunidades atendidas. -->
             <div class="tarjeta"><h3>8 comunidades atendidas</h3></div>
         </div>
     </main>

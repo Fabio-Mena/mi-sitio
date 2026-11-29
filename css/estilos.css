@@ -336,6 +336,10 @@ p {
   position: sticky;
   top: 0;
   z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md);
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -458,13 +462,16 @@ p {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  background: none;
-  border: none;
+  align-items: center;
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
   cursor: pointer;
-  padding: var(--spacing-xs);
+  padding: 10px;
   z-index: 1001;
-  width: 32px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   justify-content: center;
 }
 
@@ -1877,7 +1884,12 @@ input:focus-visible {
 
 /* Teléfonos pequeños (max 700px). */
 @media (max-width: 700px) {
-  .menu { display: none; }              /* Menú oculto por defecto en móvil */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }                                     /* Menú oculto por defecto en móvil */
   .menu.abierto { display: block; }     /* Se muestra al abrir con hamburguesa */
   .menu.abierto .nav-menu {             /* Enlaces en columna cuando está abierto */
     display: flex;
@@ -1919,4 +1931,16 @@ input:focus-visible {
   .carrusel { height: 400px; }
   .slide-img { width: 260px; height: 260px; }
   .slide p { font-size: 1.125rem; }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    gap: 6px;
+    font-size: 1.25rem;
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
 }

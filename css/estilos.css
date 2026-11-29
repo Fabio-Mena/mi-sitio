@@ -1856,6 +1856,14 @@ input:focus-visible {
   .header .contenedor { padding: 0 var(--spacing-lg); }
   .nav-menu { display: flex; }          /* Menú horizontal visible */
   .hamburguesa { display: none; }       /* Ocultar hamburguesa */
+  .contacto-section {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+    row-gap: var(--spacing-sm);
+  }
+  .contacto-form { grid-column: 1; grid-row: 1; }
+  #mensajes { grid-column: 1; grid-row: 2; margin: 0; }
+  .contacto-info { grid-column: 1; grid-row: 3; }
   .menu {                               /* Menú en desktop: flujo normal, no cubre la página */
     position: static;
     width: auto;
